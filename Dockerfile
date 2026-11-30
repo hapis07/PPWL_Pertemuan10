@@ -31,13 +31,13 @@ RUN composer install --no-dev --no-interaction --no-progress \
 
 COPY . .
 
-RUN mkdir -p storage/framework/cache/data \
+RUN rm -f bootstrap/cache/*.php \
+    && mkdir -p storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/views \
     storage/logs \
     bootstrap/cache \
     && composer dump-autoload --no-dev --classmap-authoritative
-
 
 # Tahap 4: Image aplikasi untuk Vercel
 FROM base AS runtime
