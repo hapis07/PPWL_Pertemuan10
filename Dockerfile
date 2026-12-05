@@ -56,4 +56,4 @@ ENV PORT=80 APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr
 
 USER www-data
 
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+CMD ["sh", "-c", "php artisan migrate --force && exec frankenphp run --config /etc/frankenphp/Caddyfile"]

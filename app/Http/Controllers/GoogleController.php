@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Notifications\UserBaruNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
@@ -19,7 +20,12 @@ class GoogleController extends Controller
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-        } catch (\Throwable $e) {
+        } catch (\InvalidArgumentException|\GuzzleHttp\Exception\GuzzleException $e) {
+            Log::warning('Google OAuth callback failed', [
+                'exception' => $e::class,
+                'message' => $e->getMessage(),
+            ]);
+
             return redirect()->route('login')
                 ->with('error', 'Login dengan Google gagal atau dibatalkan. Silakan coba lagi.');
         }
