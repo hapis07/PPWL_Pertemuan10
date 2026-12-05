@@ -4,10 +4,10 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\GalleryController;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GoogleController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 // Authentication
 Auth::routes([
@@ -15,12 +15,13 @@ Auth::routes([
     'reset' => false,
 ]);
 
+// CRUD User
 Route::resource('users', UserController::class)
     ->except(['show']);
 
-// Halaman utama
+// Halaman utama langsung menuju daftar Buku
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('buku.index');
 });
 
 // Halaman About
