@@ -81,6 +81,24 @@ return [
             ] : [],
         ],
 
+        'pgsql_migration_lock' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL_UNPOOLED'),
+            'host' => env('PGHOST_UNPOOLED', '127.0.0.1'),
+            'port' => env('PGPORT', '5432'),
+            'database' => env('PGDATABASE', 'forge'),
+            'username' => env('PGUSER', 'forge'),
+            'password' => env('PGPASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('DB_SSLMODE', 'require'),
+            'options' => extension_loaded('pdo_pgsql') ? [
+                PDO::ATTR_EMULATE_PREPARES => true,
+            ] : [],
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),
